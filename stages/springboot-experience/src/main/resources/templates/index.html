@@ -1,0 +1,54 @@
+<!doctype html> <!-- HTML5の文書宣言 -->
+<html lang="ja" xmlns:th="http://www.thymeleaf.org"> <!-- lang: 日本語 / xmlns:th: Thymeleaf有効化 -->
+<head>
+  <meta charset="utf-8" /> <!-- 日本語表示のためUTF-8 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" /> <!-- レスポンシブ表示 -->
+  <title>勤怠管理（MVP）</title>
+  <link rel="stylesheet" th:href="@{/styles.css}" /> <!-- @{} はURL生成式。/static/styles.css を参照 -->
+</head>
+<body>
+  <div class="container"> <!-- 画面全体のラッパー -->
+    <header>
+      <h1>勤怠管理システム（MVP）</h1>
+      <p class="subtitle">Spring Boot体験用アプリ</p>
+    </header>
+
+    <section class="panel">
+      <h2>Spring Bootへようこそ</h2>
+      <p>名前を入力して送信すると、Controllerがフォームの値を受け取り、この画面へメッセージを返します。</p>
+
+      <form class="greeting-form" th:action="@{/greet}" method="post">
+        <label for="name">
+          名前
+          <input id="name" name="name" type="text" th:value="${name}" placeholder="例: Shinesoft" />
+        </label>
+        <button type="submit">あいさつする</button>
+      </form>
+
+      <p class="alert alert-info" th:text="${greetingMessage}">
+        Spring Bootが画面を表示しました。
+      </p>
+    </section>
+
+    <section class="panel"> <!-- 1つ目の情報パネル -->
+      <div class="panel-header">
+        <h2>今日の勤怠</h2>
+        <span class="status-badge" th:text="${statusLabel}">未出勤</span> <!-- ${statusLabel}。ControllerのstatusLabelを表示。右の文字はフォールバック -->
+      </div>
+      <p>日付: <span th:text="${workDate}">2026-02-05</span></p> <!-- ${workDate}。ControllerのworkDateを表示 -->
+      <p>出勤時刻: <span th:text="${startTime}">-</span></p> <!-- ${startTime}。この体験ではControllerから "-" を渡す -->
+      <p>退勤時刻: <span th:text="${endTime}">-</span></p> <!-- ${endTime}。この体験ではControllerから "-" を渡す -->
+    </section>
+
+    <section class="panel"> <!-- 2つ目の情報パネル -->
+      <h2>業務ルール（抜粋）</h2>
+      <ul>
+        <li>同日に複数回の出勤は不可</li>
+        <li>未出勤で退勤は不可</li>
+        <li>退勤後に再度退勤は不可</li>
+      </ul>
+      <p class="muted">※ この体験では画面表示とフォーム送信に集中するため、勤怠データは保存しません。</p>
+    </section>
+  </div>
+</body>
+</html>
